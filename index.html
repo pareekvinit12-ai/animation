@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lake Braies — Tours</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">yakimova</div>
+      <nav class="top-nav">
+        <a href="#">All Tours</a>
+        <a href="#">About</a>
+        <a href="#">Reviews</a>
+        <a href="#">Contacts</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <h1 class="hero-title">LAKE BRAIES<br><span class="muted">ITALY</span></h1>
+        <p class="hero-sub">
+          Author tours to exotic destinations by Yakimova Studio
+        </p>
+        <div class="hero-ctas">
+          <a class="btn primary" id="openBooking">Book Now</a>
+          <a class="btn ghost" href="#">Learn More</a>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="tour-index">
+          <div class="index-num">01</div>
+          <ol class="small-list">
+            <li>01</li>
+            <li>02</li>
+            <li>03</li>
+            <li>04</li>
+          </ol>
+        </div>
+
+        <div class="tour-cards">
+          <article class="tour-card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Tour 01">
+            <div class="tour-meta">
+              <div class="tour-title">TOUR 01</div>
+              <div class="tour-desc">Lake Braies, Italy</div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Tour 02">
+            <div class="tour-meta">
+              <div class="tour-title">TOUR 02</div>
+              <div class="tour-desc">Mountain Adventure</div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="Tour 03">
+            <div class="tour-meta">
+              <div class="tour-title">TOUR 03</div>
+              <div class="tour-desc">Exotic Journey</div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60" alt="Tour 04">
+            <div class="tour-meta">
+              <div class="tour-title">TOUR 04</div>
+              <div class="tour-desc">Alpine Peaks</div>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo container">
+    <div class="promo-inner">
+      <div class="promo-text">
+        <h2>DISCOVER A <span class="accent">WHOLE NEW WORLD</span></h2>
+        <p>Watch videos from our tours. Dive into the atmosphere of travel, guides, tips, and the best locations.</p>
+        <a class="btn ghost" href="#">Watch Video</a>
+      </div>
+      <div class="promo-visual">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=60" alt="">
+          <div class="play">▶</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery container">
+    <h3 class="section-title">GALLERY</h3>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="g-item large"><img src="" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60" alt=""></div>
+      <div class="g-item wide"><img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&w=1400&q=60" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt=""></div>
+    </div>
+    <div class="gallery-controls">
+      <button id="loadMore" class="btn primary small">Load More</button>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeBooking">✕</button>
+      <h3>BOOK A TOUR</h3>
+
+      <form id="bookingForm" class="booking-form">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <select name="tour">
+            <option>Select a tour</option>
+            <option>TOUR 01 — Lake Braies</option>
+            <option>TOUR 02 — Mountain Route</option>
+            <option>TOUR 03 — Exotic Journey</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Your Phone" required>
+          <input type="date" name="date">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Submit Request</button>
+          <button type="button" class="btn ghost" id="closeBooking2">Ask a Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo">yakimova</div>
+      <nav class="footer-nav">
+        <a href="#">All Tours</a>
+        <a href="#">About</a>
+        <a href="#">Reviews</a>
+        <a href="#">Contacts</a>
+      </nav>
+      <div class="copyright">© 2025 Yakimova</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+:root{
+  --bg:#0f1111;
+  --panel:#121515;
+  --accent:#13c9b6;
+  --muted:#bfc9c7;
+  --glass: rgba(7,8,8,0.65);
+  --max:1200px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071014 0%, #071414 60%);
+  color:#e6f0ef;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+/* Container */
+.container{
+  width:90%;
+  max-width:var(--max);
+  margin:0 auto;
+}
+
+/* Header */
+.site-header{
+  position:fixed;
+  left:0;right:0;
+  top:0;
+  z-index:30;
+  padding:14px 0;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--accent);
+  text-transform:lowercase;
+}
+.top-nav a{
+  color:rgba(230,240,239,0.85);
+  margin-left:18px;
+  text-decoration:none;
+  font-weight:500;
+  font-size:14px;
+}
+
+/* HERO */
+.hero{
+  margin-top:68px;
+  min-height:640px;
+  position:relative;
+  padding:60px 0 40px;
+  overflow:visible;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=60');
+  background-size:cover;
+  background-position:center;
+  filter:blur(4px) brightness(.45);
+  transform:scale(1.02);
+  z-index:0;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,1) 100%);
+  border-radius:8px;
+}
+
+/* hero content */
+.hero-inner{
+  position:relative;
+  z-index:2;
+  display:flex;
+  gap:28px;
+  align-items:flex-start;
+}
+.hero-left{
+  flex:1.2;
+  color:#fff;
+}
+.hero-title{
+  font-family: 'Montserrat', sans-serif;
+  font-size:72px;
+  margin:0 0 8px;
+  letter-spacing:2px;
+  line-height:0.9;
+}
+.hero-title .muted{
+  display:block;
+  font-size:34px;
+  font-weight:700;
+  color:rgba(230,240,239,0.95);
+}
+.hero-sub{
+  margin:12px 0 18px;
+  color:var(--muted);
+  max-width:520px;
+}
+.hero-ctas .btn{margin-right:12px;}
+
+/* right side: small cards and index */
+.hero-right{
+  width:420px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:flex-end;
+}
+.tour-index{
+  width:140px;
+  padding:18px;
+  background:rgba(0,0,0,0.28);
+  border-radius:8px;
+  text-align:right;
+  color:rgba(200,230,225,0.9);
+}
+.tour-index .index-num{
+  font-size:28px;
+  font-weight:800;
+  color:var(--accent);
+}
+.small-list{list-style:none;padding:0;margin:8px 0 0;}
+.small-list li{opacity:.7;margin:4px 0;font-weight:600}
+
+/* cards */
+.tour-cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:100%;
+}
+.tour-card{
+  background:var(--glass);
+  border-radius:8px;
+  overflow:hidden;
+  min-height:120px;
+  display:flex;
+  align-items:end;
+  position:relative;
+}
+.tour-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tour-meta{
+  position:relative;
+  z-index:2;
+  padding:12px;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+  width:100%;
+  color:#fff;
+}
+.tour-title{font-weight:700}
+.tour-desc{font-size:12px;opacity:.85}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent), #19b0a6);
+  color:#042322;
+  box-shadow:0 6px 18px rgba(19,201,182,0.15);
+}
+.btn.ghost{
+  background:transparent;
+  color:#cfeee9;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.btn.small{padding:8px 12px;font-size:14px}
+
+/* PROMO */
+.promo{
+  margin-top:40px;
+  padding:48px 0;
+}
+.promo-inner{
+  display:flex;
+  gap:26px;
+  align-items:center;
+}
+.promo-text{flex:1}
+.promo-text h2{font-family:'Montserrat'; font-size:36px;margin:0 0 12px}
+.promo-text .accent{color:var(--accent)}
+.promo-visual{width:420px}
+.video-thumb{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+.video-thumb img{width:100%;height:260px;object-fit:cover;display:block}
+.video-thumb .play{
+  position:absolute;
+  left:12px;bottom:12px;
+  font-size:36px;
+  background:rgba(0,0,0,0.45);
+  padding:8px 14px;border-radius:8px;
+}
+
+/* GALLERY */
+.section-title{font-family:'Montserrat';color:var(--accent);text-align:center;margin:30px 0 18px}
+.gallery-grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(3,1fr);
+}
+.g-item{overflow:hidden;border-radius:8px}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block}
+.g-item.large{grid-row:span 2;grid-column:span 2;min-height:420px}
+.g-item.wide{grid-column:span 3;min-height:140px}
+
+/* Gallery controls */
+.gallery-controls{text-align:center;margin-top:16px}
+
+/* Modal booking */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(2,2,2,0.5);
+  z-index:80;
+  padding:20px;
+}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{
+  max-width:720px;
+  width:100%;
+  background:linear-gradient(180deg, rgba(10,11,11,0.98), rgba(12,13,13,0.98));
+  padding:28px;
+  border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  color:var(--muted);
+  position:relative;
+}
+.modal-close{position:absolute;right:12px;top:8px;background:transparent;border:0;color:#999;font-size:18px;cursor:pointer}
+
+.booking-form h3{margin:0 0 12px}
+.booking-form .form-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+.booking-form input, .booking-form select{
+  flex:1;
+  padding:12px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:#dceeee;
+  border-radius:6px;
+  outline:none;
+}
+.form-actions{display:flex;gap:12px;justify-content:flex-start;margin-top:6px}
+
+/* Footer */
+.site-footer{
+  margin-top:40px;
+  padding:26px 0;
+  background:linear-gradient(180deg,#061515, #031414);
+  color:rgba(200,230,225,0.9)
+}
+.footer-inner{display:flex;align-items:center;justify-content:space-between}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-inner{flex-direction:column}
+  .hero-right{width:100%;align-items:flex-start}
+  .tour-cards{grid-template-columns:repeat(4,1fr);overflow-x:auto;padding-bottom:6px}
+  .promo-inner{flex-direction:column-reverse}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hero-title{font-size:40px}
+  .tour-cards{grid-template-columns:repeat(2,1fr)}
+  .g-item.large{grid-row:span 1;grid-column:span 2}
+  .g-item.wide{grid-column:span 2}
+  .hero-bg{filter:blur(6px) brightness(.5)}
+}
